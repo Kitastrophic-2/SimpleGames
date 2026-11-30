@@ -28,6 +28,7 @@ public class PlayerScript : MonoBehaviour
     public bool FacingLeft = false;
       //If this is over 0, I'm stunned and can't move
     public float Stunned = 0;
+    public bool isGrounded;
     
     //My Sound Effects
     public AudioClip JumpSFX;
@@ -130,6 +131,13 @@ public class PlayerScript : MonoBehaviour
         }
     }
 
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        if(collision.gameObject.tag == "Ground")
+        {
+            isGrounded = true;
+        }
+    }
     private void OnCollisionExit2D(Collision2D other)
     {
         //If I stop touching something solid, mark me as not being on the ground
